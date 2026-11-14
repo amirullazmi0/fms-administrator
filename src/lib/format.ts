@@ -24,8 +24,23 @@ export function statusOf(d: Device): Status {
     return d.io[239] ? 'idle' : 'parked';
 }
 
-export const displayName = (d: Pick<Device, 'name' | 'imei'>): string =>
-    d.name || `FMC150 …${d.imei.slice(-5)}`;
+type DeviceLabel = Pick<Device, 'name' | 'imei'> & { trackerModel?: string | null };
+
+// Alat yang masuk lewat jalur JSON (bukan Teltonika): ID-nya device_id, bukan IMEI.
+export const isJsonTracker = (d: { trackerModel?: string | null }): boolean =>
+    d.trackerModel === 'JSON';
+
+// "IMEI" untuk Teltonika, "ID" untuk alat JSON.
+export const idLabel = (d: { trackerModel?: string | null }): string =>
+    isJsonTracker(d) ? 'ID' : 'IMEI';
+
+// Nama cadangan bila unit belum diberi nama: model tracker + ujung ID, mis. "FMC650 …17366", "JSON 50010".
+export const displayName = (d: DeviceLabel): string => {
+    if (d.name) return d.name;
+    const model = d.trackerModel?.trim() || 'Alat';
+    const id = d.imei.length > 8 ? `…${d.imei.slice(-5)}` : d.imei;
+    return `${model} ${id}`;
+};
 
 export const fmtTime = (ms: number) =>
     new Date(ms).toLocaleTimeString('id-ID', {

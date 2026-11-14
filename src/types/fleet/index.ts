@@ -50,6 +50,7 @@ export interface Device {
     vehicle: string | null;
     payloadTon: number; // truck factor: ton per rit
     unitType: UnitType;
+    trackerModel?: string | null; // FMC150 / FMC650 / JSON / ...
     online: boolean;
     remote: string | null;
     connectedAt: number | null;

@@ -8,7 +8,7 @@ import useMutationApiRequest, { SILENT } from '@/hooks/react-query/useMutationAp
 import { errText } from '@/lib/api-error';
 import { P, useCan } from '@/lib/permissions';
 import type { GlobalApiResponse } from '@/types/api/responses';
-import { truckLabel } from '@/lib/format';
+import { idLabel, truckLabel } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
@@ -89,7 +89,7 @@ export default function TruckForm({
                         <DialogHeader>
                             <DialogTitle>Info unit</DialogTitle>
                             <DialogDescription className="font-mono">
-                                IMEI {d.imei}
+                                {idLabel(d)} {d.imei}
                             </DialogDescription>
                         </DialogHeader>
                         <Field label="Plat nomor">
