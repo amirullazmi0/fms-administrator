@@ -4,13 +4,14 @@
 /* Mode gelap = kelas `dark` di <html> (lib/theme.ts). */
 @custom-variant dark (&:is(.dark *));
 
-/* ---------- Token warna (shadcn) ----------
-   Frame & sidebar biru slate, konten di panel putih, aksen kuning (--brand) untuk yang aktif,
+/* ---------- Token warna ----------
+   Gaya alat operasional: sudut membulat sedang, garis tipis, tanpa bayangan. Sidebar terang kebiruan (beda dari
+   Supervisor), konten rata menempel. Kuning (--brand) hanya untuk penanda aktif,
    tombol utama hitam (--primary). Peta selalu terang di dua tema. */
 :root {
-    --radius: 0.75rem;
-    --frame: #1e293b;
-    --background: #f4f5f7;
+    --radius: 0.5rem;
+    --frame: #ffffff;
+    --background: #f6f7f9;
     --foreground: #17181a;
     --card: #ffffff;
     --card-foreground: #17181a;
@@ -25,7 +26,7 @@
     --accent: #f1f2f4;
     --accent-foreground: #17181a;
     --destructive: #dc2626;
-    --border: #e5e7eb;
+    --border: #ebecef;
     --input: #e2e4e9;
     --ring: #9ca3af;
     --brand: #ffc928;
@@ -38,17 +39,17 @@
     --warning: #c27803;
     --warning-soft: #fdf1d8;
     --danger-soft: #fde8e8;
-    --sidebar: #1e293b;
-    --sidebar-foreground: #cbd5e1;
-    --sidebar-strong: #ffffff;
-    --sidebar-accent: #334155;
-    --sidebar-border: #334155;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #475569;
+    --sidebar-strong: #0f172a;
+    --sidebar-accent: #f3f4f6;
+    --sidebar-border: #ebecef;
     --site-loading: #16a34a;
     --site-unloading: #e07b00;
 }
 
 .dark {
-    --frame: #0f172a;
+    --frame: #101113;
     --background: #101113;
     --foreground: #ececee;
     --card: #18191c;
@@ -85,13 +86,13 @@
 }
 
 @theme inline {
-    --font-sans: 'Inter', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: 5px;
+    --radius-md: 6px;
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --radius-2xl: calc(var(--radius) + 8px);
+    --radius-xl: 10px;
+    --radius-2xl: 12px;
     --color-frame: var(--frame);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -165,6 +166,26 @@
     scrollbar-width: none;
     &::-webkit-scrollbar {
         display: none;
+    }
+}
+
+/* Scrollbar tipis tanpa panah: tetap terlihat bisa digulir, tidak mencolok. */
+@utility scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--sidebar-foreground) 30%, transparent) transparent;
+    &::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        border-radius: 4px;
+        background: color-mix(in srgb, var(--sidebar-foreground) 30%, transparent);
     }
 }
 

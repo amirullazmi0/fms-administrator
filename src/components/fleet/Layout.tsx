@@ -1,5 +1,5 @@
 'use client';
-// Kerangka app: sidebar gelap (bisa diciutkan; di HP jadi laci), konten di panel terang membulat,
+// Kerangka app: sidebar terang bergaris (bisa diciutkan; di HP jadi laci), konten rata menempel,
 // header berisi judul halaman + ringkasan dari halaman (setStats) + status live.
 import {
     createContext,
@@ -139,7 +139,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="flex h-dvh bg-frame">
             <aside
                 className={cn(
-                    'hidden shrink-0 flex-col bg-sidebar text-sidebar-foreground transition-[width] duration-200 md:flex',
+                    'hidden shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 md:flex',
                     mini ? 'w-[68px]' : 'w-60',
                 )}
                 aria-label="Menu"
@@ -157,8 +157,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </SheetContent>
             </DialogPrimitive.Root>
 
-            <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background md:my-2.5 md:mr-2.5 md:rounded-2xl">
-                <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b bg-card px-3 py-2 md:px-5">
+            <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
+                <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b bg-card px-3 py-2 md:px-5">
                     <Button
                         variant="ghost"
                         size="icon-sm"
@@ -168,19 +168,12 @@ export default function Layout({ children }: { children: ReactNode }) {
                     >
                         <Menu />
                     </Button>
-                    <h1 className="m-0 text-base font-semibold tracking-tight md:text-lg">
-                        {page?.label ?? 'FMS'}
-                    </h1>
-                    {page && <InfoTip id={`page:${page.to}`} />}
-                    <span
-                        className={cn(
-                            'hidden shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide sm:inline',
-                            APP.chip,
-                        )}
-                    >
-                        {APP.label}
+                    <span className="hidden text-[13px] text-muted-foreground sm:inline">
+                        {APP.label} /
                     </span>
-                    <div className="order-last flex w-full min-w-0 items-center gap-2 overflow-x-auto scrollbar-none empty:hidden md:order-none md:w-auto md:flex-1">
+                    <h1 className="m-0 text-[15px] font-semibold">{page?.label ?? 'FMS'}</h1>
+                    {page && <InfoTip id={`page:${page.to}`} />}
+                    <div className="order-last flex w-full min-w-0 items-center gap-4 overflow-x-auto scrollbar-none empty:hidden md:order-none md:ml-4 md:w-auto md:flex-1 md:border-l md:pl-4">
                         {stats}
                     </div>
                     <LiveBadge live={live} className="ml-auto md:ml-0" />
@@ -229,13 +222,16 @@ export function HeaderStat({
     tone?: 'danger';
 }) {
     return (
-        <span
-            className={cn(
-                'inline-flex shrink-0 items-baseline gap-1.5 rounded-full border bg-secondary px-3 py-1 text-xs text-muted-foreground',
-                tone === 'danger' && 'border-transparent bg-danger-soft text-destructive',
-            )}
-        >
-            {label} <b className="font-mono text-[13px] text-foreground tabular-nums">{value}</b>
+        <span className="inline-flex shrink-0 items-baseline gap-1.5 text-xs text-muted-foreground">
+            {label}{' '}
+            <b
+                className={cn(
+                    'font-mono text-[13px] font-semibold text-foreground tabular-nums',
+                    tone === 'danger' && 'text-destructive',
+                )}
+            >
+                {value}
+            </b>
         </span>
     );
 }
@@ -270,12 +266,13 @@ function SidebarBody({ mini, onToggle }: { mini: boolean; onToggle?: () => void 
                 key={to}
                 href={to}
                 className={cn(
-                    'group flex h-10 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-strong',
-                    isActive && 'bg-sidebar-accent text-sidebar-strong shadow-sm',
+                    'group relative flex h-9 items-center gap-2.5 rounded-md px-3 text-[13px] text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-strong',
+                    isActive &&
+                        'bg-sidebar-accent font-medium text-sidebar-strong before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brand',
                     mini && 'justify-center px-0',
                 )}
             >
-                <Icon className={cn('size-[18px] shrink-0', isActive && 'text-brand')} />
+                <Icon className="size-4 shrink-0 opacity-80" />
                 {!mini && <span className="truncate">{label}</span>}
             </Link>
         );
@@ -289,10 +286,10 @@ function SidebarBody({ mini, onToggle }: { mini: boolean; onToggle?: () => void 
     };
 
     const footBtn =
-        'flex h-9 w-full items-center gap-3 rounded-lg px-3 text-[13px] text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-strong';
+        'flex h-9 w-full items-center gap-2.5 rounded-md px-3 text-[13px] text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-strong';
 
     return (
-        <div className="flex h-full flex-col gap-4 p-3">
+        <div className="flex h-full flex-col gap-4 px-2 py-3">
             <div
                 className={cn(
                     'flex h-10 items-center gap-2.5 px-1.5',
@@ -300,14 +297,16 @@ function SidebarBody({ mini, onToggle }: { mini: boolean; onToggle?: () => void 
                 )}
             >
                 <span
-                    className={cn('grid size-8 shrink-0 place-items-center rounded-lg', APP.tile)}
+                    className={cn('grid size-7 shrink-0 place-items-center rounded-md', APP.tile)}
                 >
-                    <APP.icon className="size-[18px]" />
+                    <APP.icon className="size-4" />
                 </span>
                 {!mini && (
-                    <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                        <b className="truncate text-sm text-sidebar-strong">FMS</b>
-                        <span className="text-[11px] text-sidebar-foreground/60">{APP.label}</span>
+                    <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+                        <b className="text-sm font-semibold text-sidebar-strong">FMS</b>
+                        <span className="truncate text-xs text-sidebar-foreground/70">
+                            {APP.label}
+                        </span>
                     </span>
                 )}
                 {onToggle && !mini && (
@@ -332,7 +331,10 @@ function SidebarBody({ mini, onToggle }: { mini: boolean; onToggle?: () => void 
                 </button>
             )}
 
-            <nav className="flex flex-col gap-1" aria-label="Halaman">
+            <nav
+                className="flex min-h-0 flex-col gap-px overflow-y-auto pr-1 scrollbar-thin"
+                aria-label="Halaman"
+            >
                 {NAV.filter((n) => n.need.some(can)).map((n) =>
                     navItem(n.to, n.label, n.icon, n.end),
                 )}
@@ -356,7 +358,7 @@ function SidebarBody({ mini, onToggle }: { mini: boolean; onToggle?: () => void 
                             <button
                                 type="button"
                                 className={cn(
-                                    'mt-2 flex items-center gap-2.5 rounded-xl bg-sidebar-accent p-2 text-left outline-none hover:bg-sidebar-accent/80 focus-visible:ring-2 focus-visible:ring-brand/50',
+                                    'mt-1 flex items-center gap-2.5 rounded-lg p-2 text-left hover:bg-sidebar-accent outline-none hover:bg-sidebar-accent/80 focus-visible:ring-2 focus-visible:ring-brand/50',
                                     mini && 'justify-center',
                                 )}
                                 aria-label="Menu akun"
@@ -413,6 +415,11 @@ function SidebarBody({ mini, onToggle }: { mini: boolean; onToggle?: () => void 
                     >
                         <LogOut className="size-4" /> {!mini && 'Memuat akun… · Keluar'}
                     </button>
+                )}
+                {!mini && (
+                    <p className="m-0 px-3 pt-2 text-[11px] text-sidebar-foreground/50">
+                        Powered by <span className="font-medium">Faztrack</span>
+                    </p>
                 )}
             </div>
         </div>
